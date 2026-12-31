@@ -162,8 +162,12 @@
                         <h1>Purchase Orders</h1>
                         <p class="muted">Create POs via JSON or PDF upload. View PO lines and remaining quantities.</p>
                     </div>
-                    <button id="refreshPosButton" class="button button-quiet" type="button">Refresh</button>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <button id="resetSeedPosButton" class="button button-danger" type="button">Reset DB &amp; Seed 100 POs</button>
+                        <button id="refreshPosButton" class="button button-quiet" type="button">Refresh</button>
+                    </div>
                 </div>
+                <p id="resetSeedPosStatus" class="muted" style="margin:-8px 0 12px 0;"></p>
 
                 <div class="panel-grid">
                     <div class="table-card panel">

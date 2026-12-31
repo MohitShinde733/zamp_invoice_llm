@@ -40,6 +40,12 @@ public class PurchaseOrderController {
         return purchaseOrderService.createFromPdf(file, tenantId);
     }
 
+    @PostMapping("/reset-and-seed")
+    @Operation(summary = "Truncate all data and seed 100 purchase orders with line items")
+    public Map<String, Object> resetAndSeed() {
+        return purchaseOrderService.resetAndSeedPurchaseOrders();
+    }
+
     @GetMapping
     @Operation(summary = "List purchase orders (paginated, filterable) with line items")
     public Page<Map<String, Object>> list(@RequestParam(required = false) String tenantId,

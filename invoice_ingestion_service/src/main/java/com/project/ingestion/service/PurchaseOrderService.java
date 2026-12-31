@@ -8,16 +8,20 @@ import com.project.ingestion.entity.PurchaseOrderItemEntity;
 import com.project.ingestion.enums.PoStatus;
 import com.project.ingestion.exceptions.exceptions.BaseApplicationException;
 import com.project.ingestion.model.PurchaseOrderRequest;
+import com.project.ingestion.repository.InvoiceLineItemRepository;
+import com.project.ingestion.repository.InvoiceRepository;
 import com.project.ingestion.repository.PurchaseOrderItemRepository;
 import com.project.ingestion.repository.PurchaseOrderRepository;
 import com.project.ingestion.utils.DocumentTextExtractor;
 import com.project.llm.service.LlmService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.*;
 
 @Service
@@ -25,9 +29,12 @@ import java.util.*;
 public class PurchaseOrderService {
     private final PurchaseOrderRepository poRepo;
     private final PurchaseOrderItemRepository itemRepo;
+    private final InvoiceLineItemRepository invoiceLineItemRepo;
+    private final InvoiceRepository invoiceRepo;
     private final ObjectStoragePort storagePort;
     private final DocumentTextExtractor textExtractor;
     private final LlmService llmService;
+    private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Transactional
@@ -177,6 +184,87 @@ public class PurchaseOrderService {
             out.add(toResponse(po, itemRepo.findByPoId(po.getPoId()), null));
         }
         return out;
+    }
+
+    @Transactional
+    public Map<String, Object> resetAndSeedPurchaseOrders() {
+        // delete all data (clear self-refs first, then tables in FK-safe order)
+        jdbcTemplate.update("UPDATE invoices SET duplicate_of_id = NULL, replaces_invoice_id = NULL");
+        invoiceLineItemRepo.deleteAllInBatch();
+        invoiceRepo.deleteAllInBatch();
+        itemRepo.deleteAllInBatch();
+        poRepo.deleteAllInBatch();
+
+        String[] vendors = {"VEND-001","VEND-002","VEND-003","VEND-004","VEND-005","VEND-006","VEND-007","VEND-008","VEND-009","VEND-010"};
+        String[] products = {"ITEM-001","ITEM-002","ITEM-003","ITEM-004","ITEM-005","ITEM-006","ITEM-007","ITEM-008","ITEM-009","ITEM-010","ITEM-011","ITEM-012"};
+        String[] descriptions = {
+                "Office chairs", "Laptop stand", "USB-C cable", "Monitor 24-inch", "Keyboard mechanical",
+                "Wireless mouse", "Printer paper A4", "Desk lamp", "Ethernet switch", "Webcam HD",
+                "Headset", "SSD 1TB"
+        };
+        BigDecimal[] taxRates = {
+                new BigDecimal("0.05"), new BigDecimal("0.12"), new BigDecimal("0.18")
+        };
+
+        int totalItems = 0;
+        List<PurchaseOrderEntity> pos = new ArrayList<>();
+        List<PurchaseOrderItemEntity> allItems = new ArrayList<>();
+
+        for (int i = 1; i <= 100; i++) {
+            String poNumber = String.format("PO-%04d", 1000 + i);
+            String vendorCode = vendors[(i - 1) % vendors.length];
+            int lineCount = 2 + (i % 4); // 2..5
+            UUID poId = UUID.randomUUID();
+
+            BigDecimal poTotal = BigDecimal.ZERO;
+            for (int j = 1; j <= lineCount; j++) {
+                int productIdx = ((i - 1) + (j - 1)) % products.length;
+                BigDecimal qty = BigDecimal.valueOf(1 + ((i + j) % 20));
+                BigDecimal unitPrice = new BigDecimal(100 + ((i * 37 + j * 13) % 9900)).setScale(2, RoundingMode.HALF_UP);
+                BigDecimal amount = unitPrice.multiply(qty).setScale(2, RoundingMode.HALF_UP);
+                BigDecimal taxRate = taxRates[(i + j) % taxRates.length];
+                BigDecimal taxAmount = amount.multiply(taxRate).setScale(2, RoundingMode.HALF_UP);
+                BigDecimal lineTotal = amount.add(taxAmount).setScale(2, RoundingMode.HALF_UP);
+                poTotal = poTotal.add(lineTotal);
+
+                allItems.add(PurchaseOrderItemEntity.builder()
+                        .poItemId(UUID.randomUUID())
+                        .poId(poId)
+                        .productCode(products[productIdx])
+                        .description(descriptions[productIdx])
+                        .qty(qty)
+                        .remainingQty(qty)
+                        .unitPrice(unitPrice)
+                        .amount(amount)
+                        .taxAmount(taxAmount)
+                        .totalAmount(lineTotal)
+                        .build());
+                totalItems++;
+            }
+
+            pos.add(PurchaseOrderEntity.builder()
+                    .poId(poId)
+                    .tenantId("default")
+                    .poNumber(poNumber)
+                    .vendorCode(vendorCode)
+                    .currency("INR")
+                    .totalAmount(poTotal.setScale(2, RoundingMode.HALF_UP))
+                    .allocatedAmount(BigDecimal.ZERO)
+                    .tolerancePct(new BigDecimal("2.00"))
+                    .toleranceAbsCap(new BigDecimal("1000.00"))
+                    .status(PoStatus.OPEN)
+                    .metaJson("{}")
+                    .build());
+        }
+
+        poRepo.saveAll(pos);
+        itemRepo.saveAll(allItems);
+
+        Map<String, Object> res = new LinkedHashMap<>();
+        res.put("message", "Database reset and purchase orders seeded");
+        res.put("purchaseOrdersCreated", pos.size());
+        res.put("lineItemsCreated", totalItems);
+        return res;
     }
 
     private void validate(String poNumber, String vendorCode, BigDecimal totalAmount) {

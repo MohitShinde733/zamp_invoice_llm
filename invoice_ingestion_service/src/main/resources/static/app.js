@@ -451,6 +451,28 @@ function fillSamplePo() {
   $('poJsonInput').value = JSON.stringify(sample, null, 2);
 }
 
+async function resetAndSeedPos() {
+  const ok = window.confirm('This will DELETE all invoices and purchase orders, then create 100 fresh purchase orders. Continue?');
+  if (!ok) return;
+  const btn = $('resetSeedPosButton');
+  const status = $('resetSeedPosStatus');
+  btn.disabled = true;
+  status.textContent = 'Resetting database and seeding purchase orders...';
+  try {
+    const res = await api('/api/v1/purchase-orders/reset-and-seed', { method: 'POST' });
+    status.textContent = `Done: ${res.purchaseOrdersCreated} POs, ${res.lineItemsCreated} line items created.`;
+    toast(`Reset complete: ${res.purchaseOrdersCreated} POs seeded`, 'success');
+    state.poPage = 0;
+    $('poDetail').innerHTML = '';
+    await Promise.all([loadPos(), loadOverview()]);
+  } catch (e) {
+    status.textContent = 'Error: ' + e.message;
+    toast(e.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 function clearInvoiceFilters() {
   $('filterStatus').value = '';
   $('filterVendor').value = '';
@@ -474,6 +496,7 @@ function bind() {
   $('manualPoForm').addEventListener('submit', handleManualPo);
   $('poUploadForm').addEventListener('submit', handlePoUpload);
   $('fillSamplePoButton').addEventListener('click', fillSamplePo);
+  $('resetSeedPosButton').addEventListener('click', resetAndSeedPos);
 }
 
 window.showSection = showSection;
