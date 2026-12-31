@@ -1,0 +1,27 @@
+.git
+.idea
+.vscode
+*.iml
+.DS_Store
+
+# Build outputs
+**/target/
+target/
+
+# Local/runtime data
+logs/
+uploads/
+**/logs/
+**/uploads/
+
+# Local env / secrets
+.env
+*.env
+*.env.*
+
+# Large local test fixtures (not needed in image)
+test_cases/
+test_invoices/
+
+# Docs / local-only files
+*.log

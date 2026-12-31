@@ -14,6 +14,8 @@
 
 # Logs
 *.log
+logs/
+**/logs/
 
 # Local uploads/runtime data
 uploads/
