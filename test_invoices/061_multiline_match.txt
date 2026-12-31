@@ -1,0 +1,15 @@
+TAX INVOICE
+Invoice Number: INV-1061
+Invoice Date: 2026-12-11
+Vendor Code: VEND-002
+Vendor GSTIN: 29AAACB2222B1Z2
+PO Reference: PO-1015
+Currency: INR
+
+Line Items:
+1. Product: CONF_TABLE | Description: Conference Table | Qty: 2 | Unit Price: 50000 | Amount: 100000 | Tax: 18000 | Total: 118000
+2. Product: FREIGHT | Description: Freight Charges | Qty: 1 | Unit Price: 27118.64 | Amount: 27118.64 | Tax: 4881.36 | Total: 32000
+
+Subtotal: 127118.64
+Tax: 22881.36
+Grand Total: 150000

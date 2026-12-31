@@ -1,0 +1,25 @@
+# Build output
+**/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Local uploads/runtime data
+uploads/
+**/uploads/
+
+# Env files
+.env
+.env.*
+!.env.example

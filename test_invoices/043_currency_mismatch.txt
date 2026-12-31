@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1043
+Invoice Date: 2026-12-11
+Vendor Code: VEND-007
+Vendor GSTIN: USGST0000
+PO Reference: PO-1011
+Currency: INR
+
+Note: Currency mismatch USD PO
+
+Line Items:
+1. Product: CLOUD_SUB | Description: Cloud Subscription | Qty: 1 | Unit Price: 5000 | Amount: 5000 | Tax: 0 | Total: 5000
+
+Subtotal: 5000
+Tax: 0
+Grand Total: 5000

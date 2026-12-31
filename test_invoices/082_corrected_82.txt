@@ -1,0 +1,10 @@
+TAX INVOICE (CORRECTED)
+Invoice Number: INV-1082-CORR
+Invoice Date: 2026-12-20
+Vendor Code: VEND-002
+PO Reference: PO-1002
+Currency: INR
+Document Type: CORRECTED_INVOICE
+Correction Ref: INV-1082
+1. Office Chairs Qty 1 Unit 8000 Amount 8000 Tax 1440 Total 9440
+Subtotal 8000 Tax 1440 Grand Total 9440

@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1013
+Invoice Date: 2026-12-13
+Vendor Code: VEND-008
+Vendor GSTIN: 29AAACT8888T1Z8
+PO Reference: PO-1014
+Currency: INR
+
+Note: Within 2% of 25000
+
+Line Items:
+1. Product: CLEANING | Description: Cleaning Services | Qty: 5 | Unit Price: 4300 | Amount: 21500 | Tax: 3870 | Total: 25370
+
+Subtotal: 21500
+Tax: 3870
+Grand Total: 25370

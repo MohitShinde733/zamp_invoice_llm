@@ -1,0 +1,7 @@
+TAX INVOICE
+Invoice Number: INV-1024
+Invoice Date: 2026-12-24
+Vendor Code: VEND-001
+PO Reference: PO-1001
+Currency: INR
+1. Laptop Dell Latitude Qty 1 Unit 65000

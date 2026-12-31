@@ -1,0 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: invoice-ingestion-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/invoice_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  ai:
+    openai:
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api}
+      api-key: ${OPENROUTER_API_KEY:}
+      chat:
+        options:
+          model: ${OPENROUTER_MODEL:openai/gpt-4o-mini}
+          temperature: 0.1
+
+app:
+  llm:
+    active: ${APP_LLM_ACTIVE:openrouter}   # openrouter | gemini | opencode
+    openrouter:
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api}
+      api-key: ${OPENROUTER_API_KEY:}
+      model: ${OPENROUTER_MODEL:openai/gpt-40-mini}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.8-flash}
+    opencode:
+      base-url: ${OPENCODE_BASE_URL:http://localhost:4096}
+      provider-id: ${OPENCODE_PROVIDER_ID:opencode}
+      model-id: ${OPENCODE_MODEL_ID:iceman-free}
+      username: ${OPENCODE_USERNAME:opencode}
+      password: ${OPENCODE_SERVER_PASSWORD:}
+  confidence:
+    threshold: 95.0
+  tolerance:
+    percent: 2.0
+    abs-cap-inr: 1000.0
+  po:
+    close-remaining-inr-lte: 99.0
+  dedup:
+    near-duplicate-window-days: 30
+  storage:
+    type: local
+    local:
+      base-path: ${APP_STORAGE_BASE_PATH:./uploads}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui/index.html

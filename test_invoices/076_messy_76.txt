@@ -1,0 +1,6 @@
+INVOICE INV-1076
+PO PO-1002
+Date 2026-12-16
+Total 76000
+Vendor VEND-002
+Items: stuff qty 1 total 76000

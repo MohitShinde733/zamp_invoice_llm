@@ -1,0 +1,14 @@
+TAX INVOICE
+Invoice Number: INV-1048
+Invoice Date: 2026-12-20
+Vendor Code: VEND-004
+Vendor GSTIN: 29XXXX
+PO Reference: PO-9048
+Currency: INR
+
+Line Items:
+1. Product: ITEM | Description: Some item | Qty: 1 | Unit Price: 1000 | Amount: 1000 | Tax: 180 | Total: 1180
+
+Subtotal: 1000
+Tax: 180
+Grand Total: 1180

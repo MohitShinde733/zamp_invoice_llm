@@ -1,0 +1,14 @@
+TAX INVOICE
+Invoice Number: INV-1001
+Invoice Date: 2026-12-01
+Vendor Code: VEND-001
+Vendor GSTIN: 29AAACA1111A1Z1
+PO Reference: PO-1001
+Currency: INR
+
+Line Items:
+1. Product: LAPTOP_DELL | Description: Laptop Dell Latitude | Qty: 5 | Unit Price: 65000 | Amount: 325000 | Tax: 58500 | Total: 383500
+
+Subtotal: 325000
+Tax: 58500
+Grand Total: 383500

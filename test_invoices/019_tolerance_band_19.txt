@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1019
+Invoice Date: 2026-12-16
+Vendor Code: VEND-005
+Vendor GSTIN: 29AAACE5555E1Z5
+PO Reference: PO-1012
+Currency: INR
+
+Note: Tolerance band test
+
+Line Items:
+1. Product: PRINTER_INK | Description: Printer Ink Cartridge | Qty: 10 | Unit Price: 1000 | Amount: 10000 | Tax: 1800 | Total: 11950
+
+Subtotal: 10127.12
+Tax: 1822.88
+Grand Total: 11950

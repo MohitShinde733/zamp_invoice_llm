@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-2094
+Invoice Date: 2026-12-11
+Vendor Code: VEND-007
+Vendor GSTIN: 29TESTGSTIN0000
+PO Reference: PO-1005
+Currency: INR
+
+Note: Mixed test case 94
+
+Line Items:
+1. Product: ITEM | Description: Test Item | Qty: 5 | Unit Price: 1000 | Amount: 5000 | Tax: 900 | Total: 5900
+
+Subtotal: 5000
+Tax: 900
+Grand Total: 5900

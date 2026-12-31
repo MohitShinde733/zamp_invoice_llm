@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1054
+Invoice Date: 2026-12-11
+Vendor Code: VEND-003
+Vendor GSTIN: 29AAACG3333C1Z3
+PO Reference: PO-1009
+Currency: INR
+
+Note: Unit price mismatch but total less
+
+Line Items:
+1. Product: MONITOR | Description: Monitor 24 inch | Qty: 1 | Unit Price: 20000 | Amount: 20000 | Tax: 3600 | Total: 23600
+
+Subtotal: 20000
+Tax: 3600
+Grand Total: 23600

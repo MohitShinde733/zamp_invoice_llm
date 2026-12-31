@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1009
+Invoice Date: 2026-12-09
+Vendor Code: VEND-002
+Vendor GSTIN: 29AAACB2222B1Z2
+PO Reference: PO-1008
+Currency: INR
+
+Note: Partial one line
+
+Line Items:
+1. Product: OFFICE_DESK | Description: Office Desk | Qty: 2 | Unit Price: 20000 | Amount: 40000 | Tax: 7200 | Total: 47200
+
+Subtotal: 40000
+Tax: 7200
+Grand Total: 47200

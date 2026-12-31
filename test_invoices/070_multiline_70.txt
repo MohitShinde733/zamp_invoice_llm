@@ -1,0 +1,15 @@
+TAX INVOICE
+Invoice Number: INV-1070
+Invoice Date: 2026-12-13
+Vendor Code: VEND-002
+Vendor GSTIN: 29AAACB2222B1Z2
+PO Reference: PO-1008
+Currency: INR
+
+Line Items:
+1. Product: OFFICE_DESK | Description: Office Desk | Qty: 1 | Unit Price: 20000 | Amount: 20000 | Tax: 3600 | Total: 23600
+2. Product: OFFICE_CHAIR | Description: Office Chairs | Qty: 1 | Unit Price: 8000 | Amount: 8000 | Tax: 1440 | Total: 9440
+
+Subtotal: 28000
+Tax: 5040
+Grand Total: 33040

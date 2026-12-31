@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1014
+Invoice Date: 2026-12-14
+Vendor Code: VEND-009
+Vendor GSTIN: 29AAACI9999I1Z9
+PO Reference: PO-1016
+Currency: INR
+
+Note: Above 1000 cap
+
+Line Items:
+1. Product: STEEL_ROD | Description: Steel Rods | Qty: 100 | Unit Price: 4400 | Amount: 440000 | Tax: 79200 | Total: 519200
+
+Subtotal: 440000
+Tax: 79200
+Grand Total: 519200

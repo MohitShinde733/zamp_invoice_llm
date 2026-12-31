@@ -1,0 +1,10 @@
+TAX 1NVOICE
+Inv0ice Number: INV-1071
+Inv0ice Date: 2026-12-11
+Vend0r C0de: VEND-001
+P0 Reference: PO-1001
+Currency: INR
+1. Lapt0p Dell Lat1tude Qty 1 Un1t 65000 T0tal 76700
+Subt0tal: 65000
+Tax: 11700
+Grand T0tal: 76700

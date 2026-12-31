@@ -1,0 +1,8 @@
+TAX INVOICE
+Invoice Number: INV-1074
+Invoice Date: 11/12/26
+Vendor Code: VEND-001
+PO Reference: PO-1001
+Currency: INR
+1. Laptop Qty 1 Amount 65000 Tax 11700 Total 76700
+Grand Total: 76700

@@ -1,0 +1,6 @@
+INVOICE INV-1080
+PO PO-1001
+Date 2026-12-20
+Total 80000
+Vendor VEND-001
+Items: stuff qty 1 total 80000

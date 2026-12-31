@@ -1,0 +1,9 @@
+TAX INVOICE
+Invoice Number: INV-1021
+Invoice Date: 2026-12-21
+Vendor Code: VEND-001
+Currency: INR
+1. Laptop Dell Latitude Qty 1 Unit 65000 Total 76700
+Subtotal: 65000
+Tax: 11700
+Grand Total: 76700

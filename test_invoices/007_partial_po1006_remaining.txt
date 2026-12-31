@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1007
+Invoice Date: 2026-12-07
+Vendor Code: VEND-001
+Vendor GSTIN: 29AAACA1111A1Z1
+PO Reference: PO-1006
+Currency: INR
+
+Note: Remaining qty billing
+
+Line Items:
+1. Product: KEYBOARD | Description: Keyboard Mechanical | Qty: 12 | Unit Price: 5000 | Amount: 60000 | Tax: 10800 | Total: 70800
+
+Subtotal: 60000
+Tax: 10800
+Grand Total: 70800

@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1042
+Invoice Date: 2026-12-11
+Vendor Code: VEND-004
+Vendor GSTIN: 29AAACD4444D1Z4
+PO Reference: PO-1010
+Currency: INR
+
+Note: PO already closed
+
+Line Items:
+1. Product: PACKAGING | Description: Packaging Material | Qty: 1 | Unit Price: 847.46 | Amount: 847.46 | Tax: 152.54 | Total: 1000
+
+Subtotal: 847.46
+Tax: 152.54
+Grand Total: 1000

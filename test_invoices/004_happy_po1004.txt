@@ -1,0 +1,14 @@
+TAX INVOICE
+Invoice Number: INV-1004
+Invoice Date: 2026-12-04
+Vendor Code: VEND-004
+Vendor GSTIN: 29AAACD4444D1Z4
+PO Reference: PO-1004
+Currency: INR
+
+Line Items:
+1. Product: COURIER | Description: Courier Services | Qty: 100 | Unit Price: 250 | Amount: 25000 | Tax: 4500 | Total: 29500
+
+Subtotal: 25000
+Tax: 4500
+Grand Total: 29500

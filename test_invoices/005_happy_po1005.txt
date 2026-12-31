@@ -1,0 +1,14 @@
+TAX INVOICE
+Invoice Number: INV-1005
+Invoice Date: 2026-12-05
+Vendor Code: VEND-005
+Vendor GSTIN: 29AAACE5555E1Z5
+PO Reference: PO-1005
+Currency: INR
+
+Line Items:
+1. Product: A4_PAPER | Description: A4 Paper Reams | Qty: 200 | Unit Price: 300 | Amount: 60000 | Tax: 7200 | Total: 67200
+
+Subtotal: 60000
+Tax: 7200
+Grand Total: 67200

@@ -1,0 +1,16 @@
+TAX INVOICE
+Invoice Number: INV-1011
+Invoice Date: 2026-12-11
+Vendor Code: VEND-006
+Vendor GSTIN: 29AAACZ6666Z1Z6
+PO Reference: PO-1007
+Currency: INR
+
+Note: Within tolerance
+
+Line Items:
+1. Product: USB_CABLE | Description: USB Cable | Qty: 1 | Unit Price: 85 | Amount: 85 | Tax: 15.3 | Total: 100.3
+
+Subtotal: 85
+Tax: 15.3
+Grand Total: 100.3

@@ -1,0 +1,14 @@
+TAX INVOICE
+Invoice Number: INV-1003
+Invoice Date: 2026-12-03
+Vendor Code: VEND-003
+Vendor GSTIN: 29AAACG3333C1Z3
+PO Reference: PO-1003
+Currency: INR
+
+Line Items:
+1. Product: IT_SUPPORT | Description: IT Support Services | Qty: 1 | Unit Price: 150000 | Amount: 150000 | Tax: 27000 | Total: 177000
+
+Subtotal: 150000
+Tax: 27000
+Grand Total: 177000

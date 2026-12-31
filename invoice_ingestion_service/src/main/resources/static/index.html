@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Invoice ingestion and PO verification control plane">
+    <title>Invoice Control Plane</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<div id="dashboardView" class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="#overview">
+            <span class="brand-mark" aria-hidden="true">ZI</span>
+            <span>Zamp Invoices</span>
+        </a>
+        <nav id="mainNavigation" class="navigation" aria-label="Main navigation">
+            <button class="nav-item active" data-section="overview">Overview</button>
+            <button class="nav-item" data-section="upload">Upload Invoice</button>
+            <button class="nav-item" data-section="invoices">Invoices</button>
+            <button class="nav-item" data-section="pos">Purchase Orders</button>
+        </nav>
+        <div class="sidebar-user">
+            <div class="avatar">AP</div>
+            <div>
+                <strong>Demo User</strong>
+                <span>No Auth</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">INVOICE CONTROL / DEMO</p>
+                <h2 id="pageTitle">Overview</h2>
+            </div>
+            <div class="topbar-meta">
+                <span class="live-indicator"><i></i> API connected</span>
+                <span class="role-badge">LOCAL</span>
+            </div>
+        </header>
+
+        <div id="pageContent" class="page-content">
+            <section id="overviewSection" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DASHBOARD</p>
+                        <h1>Overview</h1>
+                        <p class="muted">Invoice processing status, PO coverage, and quick actions.</p>
+                    </div>
+                    <button id="refreshOverviewButton" class="button button-quiet" type="button">Refresh</button>
+                </div>
+                <div id="statsGrid" class="stats-grid"></div>
+                <div class="table-card" style="margin-top:16px;">
+                    <h3>Recent Invoices</h3>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>Invoice</th><th>Vendor</th><th>PO</th><th>Status</th><th>Confidence</th><th>Total</th><th class="align-right">Action</th></tr></thead>
+                            <tbody id="recentInvoicesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="uploadSection" class="page-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">INVOICE INTAKE</p>
+                        <h1>Upload invoice</h1>
+                        <p class="muted">Upload a PDF/image/DOCX/TXT invoice. The backend will extract, validate, match PO, and return a decision synchronously.</p>
+                    </div>
+                </div>
+                <div class="panel-grid">
+                    <div class="table-card panel">
+                        <h3>Upload document</h3>
+                        <form id="uploadForm" class="stack">
+                            <label class="field">
+                                <span>Invoice file</span>
+                                <input id="invoiceFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt" required>
+                            </label>
+                            <button id="uploadButton" class="button button-primary" type="submit">Upload & process</button>
+                            <p id="uploadStatus" class="muted"></p>
+                        </form>
+                    </div>
+                    <div class="table-card panel">
+                        <h3>How it works</h3>
+                        <ul class="plain-list">
+                            <li><strong>Extract</strong> — PDF text / OCR for scanned docs, then LLM extraction.</li>
+                            <li><strong>Validate</strong> — PO reference, qty/amount rules, tolerance, duplicates.</li>
+                            <li><strong>Decide</strong> — APPROVED / MANUAL_LOOKUP / FAILED with reasons.</li>
+                        </ul>
+                        <p class="muted small-note">Confidence threshold: 95%. Amount tolerance: min(2%, INR 1000 equivalent).</p>
+                    </div>
+                </div>
+                <div id="uploadResult" style="margin-top:16px;"></div>
+            </section>
+
+            <section id="invoicesSection" class="page-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PROCESSING HISTORY</p>
+                        <h1>Invoices</h1>
+                        <p class="muted">All processed invoices with status, confidence, and decision reasons.</p>
+                    </div>
+                    <button id="refreshInvoicesButton" class="button button-quiet" type="button">Refresh</button>
+                </div>
+                <div class="table-card panel" style="margin-bottom:16px;">
+                    <div class="panel-grid" style="grid-template-columns: repeat(5, minmax(0,1fr)); gap:12px;">
+                        <label class="field"><span>Status</span>
+                            <select id="filterStatus"><option value="">All</option><option>APPROVED</option><option>MANUAL_LOOKUP</option><option>FAILED</option><option>INITIATED</option></select>
+                        </label>
+                        <label class="field"><span>Vendor Code</span><input id="filterVendor" placeholder="VEND-001"></label>
+                        <label class="field"><span>Min Confidence</span><input id="filterMinConfidence" type="number" min="0" max="100" placeholder="95"></label>
+                        <label class="field"><span>From (ISO)</span><input id="filterFromDate" placeholder="2026-01-01T00:00:00Z"></label>
+                        <label class="field"><span>To (ISO)</span><input id="filterToDate" placeholder="2026-12-31T23:59:59Z"></label>
+                    </div>
+                    <div style="margin-top:10px;"><button id="applyInvoiceFilters" class="button button-primary" type="button">Apply filters</button></div>
+                </div>
+                <div class="table-card">
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>Invoice</th><th>Vendor</th><th>PO</th><th>Status</th><th>Confidence</th><th>Total</th><th>Created</th><th class="align-right">Action</th></tr></thead>
+                            <tbody id="invoicesTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="invoicesEmpty" class="empty-state hidden"><strong>No invoices found</strong><span>Upload an invoice or adjust filters.</span></div>
+                    <div class="muted" id="invoicesPagination" style="margin-top:10px;"></div>
+                </div>
+            </section>
+
+            <section id="invoiceDetailSection" class="page-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">INVOICE DETAIL</p>
+                        <h1>Decision trace</h1>
+                        <p class="muted">Extraction, validation, and decision for the selected invoice.</p>
+                    </div>
+                    <button id="backToInvoicesButton" class="button button-quiet" type="button">← Back to invoices</button>
+                </div>
+                <div id="invoiceDetailContent"></div>
+            </section>
+
+            <section id="posSection" class="page-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PROCUREMENT</p>
+                        <h1>Purchase Orders</h1>
+                        <p class="muted">Create POs via JSON or PDF upload. View PO lines and remaining quantities.</p>
+                    </div>
+                    <button id="refreshPosButton" class="button button-quiet" type="button">Refresh</button>
+                </div>
+
+                <div class="panel-grid">
+                    <div class="table-card panel">
+                        <h3>Add PO (JSON)</h3>
+                        <form id="manualPoForm" class="stack">
+                            <label class="field"><span>PO JSON</span>
+                                <textarea id="poJsonInput" rows="12" style="width:100%;font-family:monospace;font-size:12px;" placeholder='{"poNumber":"PO-2001","vendorCode":"VEND-001","currency":"INR","totalAmount":1000,"status":"OPEN","items":[{"productCode":"ITEM","description":"Item","qty":1,"remainingQty":1,"unitPrice":847.46,"amount":847.46,"taxAmount":152.54,"totalAmount":1000}]}'></textarea>
+                            </label>
+                            <button class="button button-primary" type="submit">Save PO</button>
+                            <p id="manualPoStatus" class="muted"></p>
+                        </form>
+                    </div>
+                    <div class="table-card panel">
+                        <h3>Upload PO PDF</h3>
+                        <form id="poUploadForm" class="stack">
+                            <label class="field"><span>PO PDF</span><input id="poFile" type="file" accept="application/pdf,.pdf" required></label>
+                            <button id="poUploadButton" class="button button-primary" type="submit">Upload & extract PO</button>
+                            <p id="poUploadStatus" class="muted"></p>
+                        </form>
+                        <div id="poUploadResult" style="margin-top:12px;"></div>
+                    </div>
+                </div>
+
+                <div class="table-card panel" style="margin:16px 0;">
+                    <div class="panel-grid" style="grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px;">
+                        <label class="field"><span>PO Number</span><input id="poFilterNumber" placeholder="PO-1001"></label>
+                        <label class="field"><span>Vendor Code</span><input id="poFilterVendor" placeholder="VEND-001"></label>
+                        <label class="field"><span>Status</span>
+                            <select id="poFilterStatus"><option value="">All</option><option>OPEN</option><option>PARTIALLY_BILLED</option><option>CLOSED</option><option>CANCELLED</option></select>
+                        </label>
+                        <label class="field"><span>&nbsp;</span><button id="applyPoFilters" class="button button-primary" type="button">Apply filters</button></label>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>PO Number</th><th>Vendor</th><th>Total</th><th>Allocated</th><th>Status</th><th>Items</th><th class="align-right">Action</th></tr></thead>
+                            <tbody id="posTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="posPagination" class="muted" style="margin-top:10px;"></div>
+                </div>
+                <div id="poDetail" style="margin-top:16px;"></div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
